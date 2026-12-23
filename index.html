@@ -1,23 +1,522 @@
+
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sowiks Mail</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sowiks Mail</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#202124;font-family:Arial,Helvetica,sans-serif}.top{height:72px;display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;border-bottom:1px solid #e8eaed;position:sticky;top:0}.brand{display:flex;align-items:center;gap:10px;font-size:22px;color:#5f6368;min-width:220px}.brand b{color:#4285f4}.search{background:#f1f3f4;border-radius:28px;padding:13px 20px;max-width:720px;width:100%;color:#5f6368}.avatar{margin-left:auto;background:#d3e3fd;color:#174ea6;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:bold}.layout{display:flex;gap:20px;padding:22px 22px 22px 0}.sidebar{width:245px;flex-shrink:0}.compose{margin:0 0 20px 10px;padding:16px 24px;border:0;border-radius:16px;background:#c2e7ff;color:#001d35;font-weight:600}.nav{padding:12px 20px;display:flex;gap:16px;align-items:center;color:#444;border-radius:0 22px 22px 0;margin:2px 0}.nav.active{background:#d3e3fd;color:#0842a0;font-weight:bold}.content{background:#fff;border-radius:18px;flex:1;min-width:0;padding:24px;box-shadow:0 1px 2px #0000000c}.content h1{font-size:20px;font-weight:500;margin:0 0 8px}.muted{color:#5f6368;font-size:14px}.empty{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#80868b;gap:12px}.empty strong{color:#3c4043;font-weight:500}.notice{margin:18px 0;padding:14px 16px;border-radius:12px;background:#fff8e1;color:#765600;font-size:13px;line-height:1.5}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{background:white;border:1px solid #e8eaed;border-radius:24px;padding:40px;width:min(440px,100%);box-shadow:0 4px 24px #0000000a}.login-card h1{font-weight:500}.field{width:100%;padding:14px;border:1px solid #dadce0;border-radius:8px;margin:8px 0 16px}.primary{border:0;background:#1a73e8;color:white;border-radius:8px;padding:12px 22px;font-weight:600}.row{display:flex;align-items:center;gap:12px}.toolbar{display:flex;gap:18px;color:#5f6368;padding:18px 0;border-bottom:1px solid #eee}.admin{margin-top:18px;border-top:1px solid #eee;padding-top:18px}.admin form{display:flex;gap:10px;flex-wrap:wrap}.admin input{padding:10px;border:1px solid #dadce0;border-radius:8px}.alias{padding:10px 0;border-bottom:1px solid #f1f3f4;display:flex;justify-content:space-between;font-size:14px}.hidden{display:none!important}.error{color:#b3261e;font-size:13px}@media(max-width:700px){.top{padding:0 14px}.brand{min-width:auto}.search{display:none}.layout{padding:12px 8px}.sidebar{width:58px}.compose{width:48px;height:48px;padding:0;font-size:0;margin-left:4px}.nav{font-size:0;padding:14px;justify-content:center}.nav span{display:none}.content{padding:18px}.brand{font-size:18px}}
-</style></head><body>
-<section id="login" class="login"><form id="loginForm" class="login-card"><div class="row" style="color:#4285f4;font-size:23px">✉ <span style="color:#5f6368">Sowiks <b style="color:#4285f4">Mail</b></span></div><h1>Connexion</h1><p class="muted">Accès privé à ta messagerie.</p><label class="muted">Ton adresse de compte</label><input id="email" class="field" type="email" required placeholder="toi@exemple.com"><label class="muted">Mot de passe</label><input id="password" class="field" type="password" required placeholder="Mot de passe"><p id="loginError" class="error"></p><button class="primary">Se connecter</button><p class="muted" style="margin-top:24px">Les inscriptions publiques sont désactivées.</p></form></section>
-<main id="app" class="hidden"><header class="top"><div class="brand">✉ <span>Sowiks <b>Mail</b></span></div><div class="search">⌕ &nbsp; Rechercher dans les e-mails</div><div id="avatar" class="avatar">S</div></header><div class="layout"><aside class="sidebar"><button class="compose" type="button">＋ Nouveau message</button><div class="nav active">▣ <span>Boîte de réception</span></div><div class="nav">☆ <span>Suivis</span></div><div class="nav">➤ <span>Messages envoyés</span></div><div class="nav">▤ <span>Brouillons</span></div><div class="nav">▱ <span>Corbeille</span></div></aside><section class="content"><div class="row"><h1>Boîte de réception</h1><span style="margin-left:auto;color:#5f6368">⟳　⋮</span></div><div class="toolbar">☐　 Actualiser　 Plus</div><div class="empty">✉<strong>Ta boîte de réception est prête</strong><span class="muted">Les messages apparaîtront ici quand un fournisseur mail sera connecté.</span></div><div class="notice"><b>À savoir :</b> cette première version gère la connexion privée et tes alias. Elle n'envoie ni ne reçoit encore de vrais e-mails. Il faudra ensuite connecter un fournisseur mail et configurer le domaine.</div><div class="admin"><div class="row"><h1>Mes adresses</h1><span id="count" class="muted">0 / 30</span></div><p class="muted">Crée jusqu'à 30 adresses à gérer depuis ton compte.</p><form id="aliasForm"><input id="local" required maxlength="32" pattern="[a-zA-Z0-9._-]+" placeholder="ex. contact"><span style="align-self:center">@sowiks.mail</span><button class="primary">＋ Ajouter</button></form><p id="aliasError" class="error"></p><div id="aliases"></div></div><div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center"><span id="account" class="muted"></span><button id="logout" style="border:0;background:none;color:#1a73e8">Se déconnecter</button></div></section></div></main>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fc;color:#202124;font-family:Arial,Helvetica,sans-serif}
+button,input{font:inherit}
+.top{height:72px;display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;border-bottom:1px solid #e8eaed;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;color:#5f6368;min-width:220px}
+.brand b{color:#4285f4}
+.search{background:#f1f3f4;border-radius:28px;padding:13px 20px;max-width:720px;width:100%;color:#5f6368}
+.avatar{margin-left:auto;background:#d3e3fd;color:#174ea6;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:bold}
+.layout{display:flex;gap:20px;padding:22px 22px 22px 0}
+.sidebar{width:245px;flex-shrink:0}
+.compose{margin:0 0 20px 10px;padding:16px 24px;border:0;border-radius:16px;background:#c2e7ff;color:#001d35;font-weight:600;cursor:pointer}
+.nav{padding:12px 20px;display:flex;gap:16px;align-items:center;color:#444;border-radius:0 22px 22px 0;margin:2px 0;cursor:pointer}
+.nav.active{background:#d3e3fd;color:#0842a0;font-weight:bold}
+.content{background:#fff;border-radius:18px;flex:1;min-width:0;padding:24px;box-shadow:0 1px 2px #0000000c}
+.content h1{font-size:20px;font-weight:500;margin:0 0 8px}
+.muted{color:#5f6368;font-size:14px}
+.empty{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#80868b;gap:12px;text-align:center}
+.empty strong{color:#3c4043;font-weight:500}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;border:1px solid #e8eaed;border-radius:24px;padding:40px;width:min(440px,100%);box-shadow:0 4px 24px #0000000a}
+.login-card h1{font-weight:500}
+.field{width:100%;padding:14px;border:1px solid #dadce0;border-radius:8px;margin:8px 0 16px}
+.primary{border:0;background:#1a73e8;color:white;border-radius:8px;padding:12px 22px;font-weight:600;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.row{display:flex;align-items:center;gap:12px}
+.toolbar{display:flex;gap:18px;color:#5f6368;padding:18px 0;border-bottom:1px solid #eee;align-items:center}
+.toolbar button{border:0;background:none;color:#5f6368;cursor:pointer;padding:5px}
+.admin{margin-top:18px;border-top:1px solid #eee;padding-top:18px}
+.admin form{display:flex;gap:10px;flex-wrap:wrap}
+.admin input{padding:10px;border:1px solid #dadce0;border-radius:8px}
+.alias{padding:12px 0;border-bottom:1px solid #f1f3f4;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
+.alias button{border:0;background:none;color:#d93025;cursor:pointer}
+.hidden{display:none!important}
+.error{color:#b3261e;font-size:13px}
+.mail-row{display:flex;align-items:center;gap:15px;padding:16px 10px;border-bottom:1px solid #eee;cursor:pointer}
+.mail-row:hover{background:#f1f3f4}
+.mail-from{width:190px;flex-shrink:0;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail-info{flex:1;min-width:0}
+.mail-subject{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail-preview{color:#777;font-size:13px;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail-date{color:#777;font-size:12px;white-space:nowrap}
+.mail-detail{padding:20px 0}
+.mail-detail h2{font-size:22px;font-weight:500;overflow-wrap:anywhere}
+.mail-body{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Arial,sans-serif;line-height:1.7;margin-top:25px}
+.refresh-status{font-size:12px;color:#777;margin-left:auto}
+@media(max-width:700px){
+.top{padding:0 14px}
+.brand{min-width:auto}
+.search{display:none}
+.layout{padding:12px 8px}
+.sidebar{width:58px}
+.compose{width:48px;height:48px;padding:0;font-size:0;margin-left:4px}
+.nav{font-size:0;padding:14px;justify-content:center}
+.nav span{display:none}
+.content{padding:18px}
+.brand{font-size:18px}
+.mail-from{width:105px;font-size:12px}
+.mail-date{font-size:10px}
+.mail-row{gap:8px;padding:14px 4px}
+.login-card{padding:25px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="login" class="login">
+<form id="loginForm" class="login-card">
+<div class="row" style="color:#4285f4;font-size:23px">
+✉ <span style="color:#5f6368">Sowiks <b style="color:#4285f4">Mail</b></span>
+</div>
+
+<h1>Connexion</h1>
+<p class="muted">Accès privé à ta messagerie.</p>
+
+<label class="muted">Ton adresse de compte</label>
+<input id="email" class="field" type="email" required placeholder="toi@exemple.com">
+
+<label class="muted">Mot de passe</label>
+<input id="password" class="field" type="password" required placeholder="Mot de passe">
+
+<p id="loginError" class="error"></p>
+<button id="loginButton" class="primary">Se connecter</button>
+
+<p class="muted" style="margin-top:24px">Les inscriptions publiques sont désactivées.</p>
+</form>
+</section>
+
+<main id="app" class="hidden">
+
+<header class="top">
+<div class="brand">✉ <span>Sowiks <b>Mail</b></span></div>
+<div class="search">⌕ &nbsp; Rechercher dans les e-mails</div>
+<div id="avatar" class="avatar">S</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<button class="compose" type="button">＋ Nouveau message</button>
+<div class="nav active">▣ <span>Boîte de réception</span></div>
+<div class="nav">☆ <span>Suivis</span></div>
+<div class="nav">➤ <span>Messages envoyés</span></div>
+<div class="nav">▤ <span>Brouillons</span></div>
+<div class="nav">▱ <span>Corbeille</span></div>
+</aside>
+
+<section class="content">
+
+<div class="row">
+<h1 id="pageTitle">Boîte de réception</h1>
+<span id="refreshStatus" class="refresh-status"></span>
+</div>
+
+<div class="toolbar">
+<button id="refreshButton">⟳ Actualiser</button>
+<span id="messageCount" class="muted">0 message</span>
+</div>
+
+<div id="messageList"></div>
+
+<div id="emptyInbox" class="empty">
+<div style="font-size:38px">✉</div>
+<strong>Ta boîte de réception est vide</strong>
+<span class="muted">Tes nouveaux messages apparaîtront ici.</span>
+</div>
+
+<div id="messageDetail" class="mail-detail hidden">
+<button id="backInbox" class="primary">← Retour</button>
+<h2 id="mailSubject"></h2>
+<p id="mailSender" class="muted"></p>
+<p id="mailRecipient" class="muted"></p>
+<p id="mailDate" class="muted"></p>
+<hr style="border:0;border-top:1px solid #eee">
+<div id="mailBody" class="mail-body"></div>
+</div>
+
+<p id="mailError" class="error"></p>
+
+<div class="admin">
+
+<div class="row">
+<h1>Mes adresses</h1>
+<span id="count" class="muted">0 / 30</span>
+</div>
+
+<p class="muted">Crée jusqu'à 30 adresses à gérer depuis ton compte.</p>
+
+<form id="aliasForm">
+<input id="local" required maxlength="32" pattern="[a-zA-Z0-9._-]+" placeholder="ex. contact">
+<span style="align-self:center">@sowiks.mail</span>
+<button id="aliasButton" class="primary">＋ Ajouter</button>
+</form>
+
+<p id="aliasError" class="error"></p>
+<div id="aliases"></div>
+
+</div>
+
+<div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span id="account" class="muted"></span>
+<button id="logout" style="border:0;background:none;color:#1a73e8;cursor:pointer">Se déconnecter</button>
+</div>
+
+</section>
+</div>
+</main>
+
 <script type="module">
+
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SUPABASE_URL='https://xfxghingdyooeiqszulz.supabase.co';
-const SUPABASE_ANON_KEY='sb_publishable_rWRbsy6AJzR8HlR60JnFLw_0OpdnQKA';
-const ready=SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('COLLE_ICI') && !SUPABASE_ANON_KEY.includes('COLLE_ICI');
-const login=document.querySelector('#login'), app=document.querySelector('#app');
-let sb=null;
-function showError(id,msg){document.querySelector(id).textContent=msg||''}
-if(ready){sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.onAuthStateChange((_event,session)=>render(session?.user||null));const {data}=await sb.auth.getSession();await render(data.session?.user||null)}
-else {showError('#loginError','Ajoute d’abord ton URL Supabase et ta clé publique dans index.html.')}
-async function render(user){if(!user){login.classList.remove('hidden');app.classList.add('hidden');return}login.classList.add('hidden');app.classList.remove('hidden');document.querySelector('#account').textContent=user.email;document.querySelector('#avatar').textContent=(user.email||'S')[0].toUpperCase();await loadAliases()}
-async function loadAliases(){const {data,error}=await sb.from('mail_aliases').select('id,local_part,domain').order('created_at',{ascending:false});if(error){showError('#aliasError',error.message);return}document.querySelector('#count').textContent=`${data.length} / 30`;document.querySelector('#aliases').innerHTML='';for(const a of data){const div=document.createElement('div');div.className='alias';const label=document.createElement('span');label.textContent=`${a.local_part}@${a.domain}`;const del=document.createElement('button');del.textContent='Supprimer';del.style.cssText='border:0;background:none;color:#777';del.onclick=async()=>{const {error}=await sb.from('mail_aliases').delete().eq('id',a.id);showError('#aliasError',error?.message||'');await loadAliases()};div.append(label,del);document.querySelector('#aliases').append(div)}}
-document.querySelector('#loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const {error}=await sb.auth.signInWithPassword({email:document.querySelector('#email').value,password:document.querySelector('#password').value});showError('#loginError',error?.message||'')});
-document.querySelector('#aliasForm').addEventListener('submit',async e=>{e.preventDefault();showError('#aliasError','');const local=document.querySelector('#local').value.trim().toLowerCase();const {error}=await sb.from('mail_aliases').insert({local_part:local,domain:'sowiks.mail'});showError('#aliasError',error?.message||'');if(!error){document.querySelector('#local').value='';await loadAliases()}});
-document.querySelector('#logout').onclick=async()=>{await sb.auth.signOut()};
-</script></body></html>
+
+// CONFIGURATION SUPABASE
+const SUPABASE_URL = 'https://xfxghingdyooeiqszulz.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_rWRbsy6AJzR8HlR60JnFLw_0OpdnQKA';
+
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const login = document.querySelector('#login');
+const app = document.querySelector('#app');
+
+let currentUser = null;
+let messages = [];
+let refreshTimer = null;
+let rendering = false;
+
+function showError(id, message) {
+  document.querySelector(id).textContent = message || '';
+}
+
+function formatDate(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return date.toLocaleString('fr-FR');
+}
+
+// AUTHENTIFICATION
+
+async function render(user) {
+  if (rendering) return;
+  rendering = true;
+
+  currentUser = user;
+
+  if (!user) {
+    login.classList.remove('hidden');
+    app.classList.add('hidden');
+
+    clearInterval(refreshTimer);
+    refreshTimer = null;
+
+    rendering = false;
+    return;
+  }
+
+  login.classList.add('hidden');
+  app.classList.remove('hidden');
+
+  document.querySelector('#account').textContent = user.email;
+  document.querySelector('#avatar').textContent =
+    (user.email || 'S')[0].toUpperCase();
+
+  await Promise.all([
+    loadAliases(),
+    loadMessages()
+  ]);
+
+  clearInterval(refreshTimer);
+
+  refreshTimer = setInterval(() => {
+    if (currentUser) loadMessages();
+  }, 15000);
+
+  rendering = false;
+}
+
+sb.auth.onAuthStateChange((_event, session) => {
+  render(session?.user || null);
+});
+
+const { data: sessionData, error: sessionError } =
+  await sb.auth.getSession();
+
+if (sessionError) {
+  showError('#loginError', sessionError.message);
+} else {
+  await render(sessionData.session?.user || null);
+}
+
+// CONNEXION
+
+document.querySelector('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const button = document.querySelector('#loginButton');
+  button.disabled = true;
+  button.textContent = 'Connexion...';
+
+  showError('#loginError', '');
+
+  const email = document.querySelector('#email').value;
+  const password = document.querySelector('#password').value;
+
+  const { error } = await sb.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) showError('#loginError', error.message);
+
+  button.disabled = false;
+  button.textContent = 'Se connecter';
+});
+
+// DECONNEXION
+
+document.querySelector('#logout').onclick = async () => {
+  await sb.auth.signOut();
+};
+
+// ALIAS
+
+async function loadAliases() {
+  const { data, error } = await sb
+    .from('mail_aliases')
+    .select('id,local_part,domain,created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    showError('#aliasError', error.message);
+    return;
+  }
+
+  const aliases = document.querySelector('#aliases');
+  aliases.innerHTML = '';
+
+  document.querySelector('#count').textContent =
+    `${data.length} / 30`;
+
+  for (const alias of data) {
+    const div = document.createElement('div');
+    div.className = 'alias';
+
+    const label = document.createElement('span');
+    label.textContent =
+      `${alias.local_part}@${alias.domain}`;
+
+    const del = document.createElement('button');
+    del.textContent = 'Supprimer';
+
+    del.onclick = async () => {
+      if (!confirm(`Supprimer ${alias.local_part}@${alias.domain} ?`)) return;
+
+      del.disabled = true;
+
+      const { error } = await sb
+        .from('mail_aliases')
+        .delete()
+        .eq('id', alias.id);
+
+      if (error) {
+        showError('#aliasError', error.message);
+      } else {
+        showError('#aliasError', '');
+        await loadAliases();
+      }
+    };
+
+    div.append(label, del);
+    aliases.append(div);
+  }
+}
+
+// CREATION ALIAS
+
+document.querySelector('#aliasForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const button = document.querySelector('#aliasButton');
+  button.disabled = true;
+
+  showError('#aliasError', '');
+
+  const local = document.querySelector('#local')
+    .value.trim().toLowerCase();
+
+  const { error } = await sb
+    .from('mail_aliases')
+    .insert({
+      local_part: local,
+      domain: 'sowiks.mail'
+    });
+
+  if (error) {
+    showError('#aliasError', error.message);
+  } else {
+    document.querySelector('#local').value = '';
+    await loadAliases();
+  }
+
+  button.disabled = false;
+});
+
+// RECEPTION DES EMAILS
+
+async function loadMessages() {
+  if (!currentUser) return;
+
+  const list = document.querySelector('#messageList');
+  const empty = document.querySelector('#emptyInbox');
+  const detail = document.querySelector('#messageDetail');
+
+  showError('#mailError', '');
+
+  document.querySelector('#refreshStatus').textContent =
+    'Actualisation...';
+
+  const { data, error } = await sb
+    .from('mail_messages')
+    .select(`
+      id,
+      from_address,
+      to_address,
+      subject,
+      text_body,
+      html_body,
+      received_at
+    `)
+    .order('received_at', { ascending: false });
+
+  if (error) {
+    showError('#mailError', error.message);
+    document.querySelector('#refreshStatus').textContent =
+      'Erreur de synchronisation';
+    return;
+  }
+
+  messages = data || [];
+
+  list.innerHTML = '';
+
+  document.querySelector('#messageCount').textContent =
+    `${messages.length} message${messages.length > 1 ? 's' : ''}`;
+
+  if (messages.length === 0) {
+    empty.classList.remove('hidden');
+  } else {
+    empty.classList.add('hidden');
+  }
+
+  for (const mail of messages) {
+    const row = document.createElement('div');
+    row.className = 'mail-row';
+
+    const sender = document.createElement('div');
+    sender.className = 'mail-from';
+    sender.textContent = mail.from_address || 'Inconnu';
+
+    const info = document.createElement('div');
+    info.className = 'mail-info';
+
+    const subject = document.createElement('div');
+    subject.className = 'mail-subject';
+    subject.textContent = mail.subject || '(sans objet)';
+
+    const preview = document.createElement('div');
+    preview.className = 'mail-preview';
+    preview.textContent =
+      mail.text_body || 'Aucun aperçu disponible';
+
+    info.append(subject, preview);
+
+    const date = document.createElement('div');
+    date.className = 'mail-date';
+    date.textContent = mail.received_at
+      ? new Date(mail.received_at).toLocaleDateString('fr-FR')
+      : '';
+
+    row.append(sender, info, date);
+
+    row.onclick = () => openMessage(mail);
+
+    list.append(row);
+  }
+
+  document.querySelector('#refreshStatus').textContent =
+    'Synchronisé à ' + new Date().toLocaleTimeString('fr-FR');
+
+  // Si un message est ouvert, garder son contenu affiché.
+  if (!detail.classList.contains('hidden')) {
+    const openedId = detail.dataset.messageId;
+    const updated = messages.find(m => String(m.id) === openedId);
+
+    if (updated) openMessage(updated);
+  }
+}
+
+// OUVERTURE EMAIL
+
+function openMessage(mail) {
+  const list = document.querySelector('#messageList');
+  const empty = document.querySelector('#emptyInbox');
+  const detail = document.querySelector('#messageDetail');
+
+  list.classList.add('hidden');
+  empty.classList.add('hidden');
+  detail.classList.remove('hidden');
+
+  detail.dataset.messageId = String(mail.id);
+
+  document.querySelector('#mailSubject').textContent =
+    mail.subject || '(sans objet)';
+
+  document.querySelector('#mailSender').textContent =
+    'De : ' + (mail.from_address || 'Inconnu');
+
+  document.querySelector('#mailRecipient').textContent =
+    'À : ' + (mail.to_address || 'Inconnu');
+
+  document.querySelector('#mailDate').textContent =
+    formatDate(mail.received_at);
+
+  const body = document.querySelector('#mailBody');
+
+  // Affichage texte sécurisé : aucun HTML externe exécuté.
+  body.textContent = mail.text_body || 'Aucun contenu texte disponible.';
+}
+
+// RETOUR INBOX
+
+document.querySelector('#backInbox').onclick = () => {
+  document.querySelector('#messageDetail').classList.add('hidden');
+  document.querySelector('#messageList').classList.remove('hidden');
+
+  if (messages.length === 0) {
+    document.querySelector('#emptyInbox').classList.remove('hidden');
+  }
+};
+
+// ACTUALISATION MANUELLE
+
+document.querySelector('#refreshButton').onclick = async () => {
+  const button = document.querySelector('#refreshButton');
+
+  button.disabled = true;
+  await loadMessages();
+  button.disabled = false;
+};
+
+</script>
+</body>
+</html>
