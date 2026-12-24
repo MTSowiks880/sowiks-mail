@@ -10,14 +10,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f6f8fc;color:#202124;font-family:Arial,Helvetica,sans-serif}
 button,input{font:inherit}
+button{cursor:pointer}
 .top{height:72px;display:flex;align-items:center;gap:24px;padding:0 28px;background:#fff;border-bottom:1px solid #e8eaed;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;color:#5f6368;min-width:220px}
 .brand b{color:#4285f4}
 .search{background:#f1f3f4;border-radius:28px;padding:13px 20px;max-width:720px;width:100%;color:#5f6368}
 .avatar{margin-left:auto;background:#d3e3fd;color:#174ea6;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:bold}
 .layout{display:flex;gap:20px;padding:22px 22px 22px 0}
-.sidebar{width:265px;flex-shrink:0;overflow-y:auto;max-height:calc(100vh - 95px)}
-.compose{margin:0 0 20px 10px;padding:16px 24px;border:0;border-radius:16px;background:#c2e7ff;color:#001d35;font-weight:600;cursor:pointer}
+.sidebar{width:270px;flex-shrink:0;overflow-y:auto;max-height:calc(100vh - 95px)}
 .nav{padding:12px 20px;display:flex;gap:16px;align-items:center;color:#444;border-radius:0 22px 22px 0;margin:2px 0;cursor:pointer}
 .nav:hover,.mailbox:hover{background:#f1f3f4}
 .nav.active,.mailbox.active{background:#d3e3fd;color:#0842a0;font-weight:bold}
@@ -34,18 +34,19 @@ button,input{font:inherit}
 .login-card{background:white;border:1px solid #e8eaed;border-radius:24px;padding:40px;width:min(440px,100%);box-shadow:0 4px 24px #0000000a}
 .login-card h1{font-weight:500}
 .field{width:100%;padding:14px;border:1px solid #dadce0;border-radius:8px;margin:8px 0 16px}
-.primary{border:0;background:#1a73e8;color:white;border-radius:8px;padding:12px 22px;font-weight:600;cursor:pointer}
+.primary{border:0;background:#1a73e8;color:white;border-radius:8px;padding:12px 22px;font-weight:600}
 .primary:disabled{opacity:.6;cursor:wait}
 .row{display:flex;align-items:center;gap:12px}
 .toolbar{display:flex;gap:18px;color:#5f6368;padding:18px 0;border-bottom:1px solid #eee;align-items:center}
-.toolbar button{border:0;background:none;color:#5f6368;cursor:pointer;padding:5px}
-.admin{margin-top:18px;border-top:1px solid #eee;padding-top:18px}
+.toolbar button{border:0;background:none;color:#5f6368;padding:5px}
+.admin{margin-top:24px;border-top:1px solid #eee;padding-top:18px}
 .admin form{display:flex;gap:10px;flex-wrap:wrap}
-.admin input{padding:10px;border:1px solid #dadce0;border-radius:8px}
+.admin input{padding:10px;border:1px solid #dadce0;border-radius:8px;min-width:0}
 .alias{padding:12px 0;border-bottom:1px solid #f1f3f4;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
-.alias button{border:0;background:none;color:#d93025;cursor:pointer}
+.alias button{border:0;background:none;color:#d93025}
 .hidden{display:none!important}
 .error{color:#b3261e;font-size:13px}
+.success{color:#137333;font-size:13px}
 .mail-row{display:flex;align-items:center;gap:15px;padding:16px 10px;border-bottom:1px solid #eee;cursor:pointer}
 .mail-row:hover{background:#f1f3f4}
 .mail-from{width:190px;flex-shrink:0;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -57,18 +58,17 @@ button,input{font:inherit}
 .mail-detail h2{font-size:22px;font-weight:500;overflow-wrap:anywhere}
 .mail-body{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Arial,sans-serif;line-height:1.7;margin-top:25px}
 .refresh-status{font-size:12px;color:#777;margin-left:auto}
+.back{border:0;background:#f1f3f4;border-radius:8px;padding:10px 15px;color:#333}
 @media(max-width:700px){
 .top{padding:0 14px}
-.brand{min-width:auto}
+.brand{min-width:auto;font-size:18px}
 .search{display:none}
 .layout{padding:12px 8px;gap:8px}
 .sidebar{width:175px}
-.compose{width:48px;height:48px;padding:0;font-size:0;margin-left:4px}
-.nav{font-size:12px;padding:12px}
+.nav{font-size:12px;padding:12px;gap:8px}
 .mailbox{font-size:10px;padding:10px 5px 10px 12px;gap:4px}
 .used-badge{font-size:8px;padding:3px}
 .content{padding:18px}
-.brand{font-size:18px}
 .mail-from{width:90px;font-size:12px}
 .mail-date{font-size:10px}
 .mail-row{gap:8px;padding:14px 4px}
@@ -86,10 +86,13 @@ button,input{font:inherit}
 </div>
 <h1>Connexion</h1>
 <p class="muted">Accès privé à ta messagerie.</p>
+
 <label class="muted">Ton adresse de compte</label>
 <input id="email" class="field" type="email" required placeholder="toi@exemple.com">
+
 <label class="muted">Mot de passe</label>
 <input id="password" class="field" type="password" required placeholder="Mot de passe">
+
 <p id="loginError" class="error"></p>
 <button id="loginButton" class="primary">Se connecter</button>
 <p class="muted" style="margin-top:24px">Les inscriptions publiques sont désactivées.</p>
@@ -105,12 +108,7 @@ button,input{font:inherit}
 
 <div class="layout">
 <aside class="sidebar">
-<button class="compose" type="button">＋ Nouveau message</button>
-
-<div id="allInbox" class="nav active" data-mailbox="all">
-▣ <span>Boîte de réception</span>
-</div>
-
+<div id="allInbox" class="nav active">▣ <span>Boîte de réception</span></div>
 <div class="nav">☆ <span>Suivis</span></div>
 <div class="nav">➤ <span>Messages envoyés</span></div>
 <div class="nav">▤ <span>Brouillons</span></div>
@@ -140,7 +138,7 @@ button,input{font:inherit}
 </div>
 
 <div id="messageDetail" class="mail-detail hidden">
-<button id="backInbox" class="primary">← Retour</button>
+<button id="backInbox" class="back">← Retour</button>
 <h2 id="mailSubject"></h2>
 <p id="mailSender" class="muted"></p>
 <p id="mailRecipient" class="muted"></p>
@@ -156,11 +154,12 @@ button,input{font:inherit}
 <h1>Mes adresses</h1>
 <span id="count" class="muted">0 / 30</span>
 </div>
+
 <p class="muted">Crée jusqu'à 30 adresses à gérer depuis ton compte.</p>
 
 <form id="aliasForm">
 <input id="local" required maxlength="32" pattern="[a-zA-Z0-9._-]+" placeholder="ex. contact">
-<span style="align-self:center">@sowiks.mail</span>
+<span style="align-self:center">@emuusir.resend.app</span>
 <button id="aliasButton" class="primary">＋ Ajouter</button>
 </form>
 
@@ -170,7 +169,7 @@ button,input{font:inherit}
 
 <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:10px">
 <span id="account" class="muted"></span>
-<button id="logout" style="border:0;background:none;color:#1a73e8;cursor:pointer">Se déconnecter</button>
+<button id="logout" style="border:0;background:none;color:#1a73e8">Se déconnecter</button>
 </div>
 </section>
 </div>
@@ -182,49 +181,58 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL = 'https://xfxghingdyooeiqszulz.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_rWRbsy6AJzR8HlR60JnFLw_0OpdnQKA';
 
+const DOMAIN = 'emuusir.resend.app';
+const USED_DURATION = 5.5 * 60 * 60 * 1000;
+
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const login = document.querySelector('#login');
-const app = document.querySelector('#app');
+const $ = selector => document.querySelector(selector);
 
 let currentUser = null;
 let messages = [];
 let aliasesData = [];
 let refreshTimer = null;
-let rendering = false;
 let selectedMailbox = 'all';
+let openedMessageId = null;
+let rendering = false;
 
-const USED_DURATION = 5.5 * 60 * 60 * 1000;
-
-function showError(id, message) {
-  document.querySelector(id).textContent = message || '';
+function showError(selector, message) {
+  $(selector).textContent = message || '';
 }
 
 function formatDate(value) {
   if (!value) return '';
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  return date.toLocaleString('fr-FR');
+  return Number.isNaN(date.getTime()) ? '' : date.toLocaleString('fr-FR');
 }
 
-function normalizeAddress(value) {
-  return String(value || '').trim().toLowerCase();
+function normalize(value) {
+  return String(value || '').toLowerCase().trim();
+}
+
+function recipientContains(mail, address) {
+  const recipients = mail.to_address;
+  const target = normalize(address);
+
+  if (Array.isArray(recipients)) {
+    return recipients.some(item => normalize(item).includes(target));
+  }
+
+  return normalize(recipients).includes(target);
 }
 
 function isAnthropicEmail(mail) {
-  const sender = normalizeAddress(mail.from_address);
+  const sender = normalize(mail.from_address);
   return sender.includes('anthropic') || sender.includes('claude');
 }
 
 function isAccountUsed(alias) {
-  const address = normalizeAddress(alias.local_part + '@' + alias.domain);
+  const address = `${alias.local_part}@${alias.domain}`;
   const now = Date.now();
 
   return messages.some(mail => {
     if (!isAnthropicEmail(mail)) return false;
-
-    const recipients = normalizeAddress(mail.to_address);
-    if (!recipients.includes(address)) return false;
+    if (!recipientContains(mail, address)) return false;
 
     const received = new Date(mail.received_at).getTime();
     if (!Number.isFinite(received)) return false;
@@ -241,29 +249,28 @@ async function render(user) {
   currentUser = user;
 
   if (!user) {
-    login.classList.remove('hidden');
-    app.classList.add('hidden');
+    $('#login').classList.remove('hidden');
+    $('#app').classList.add('hidden');
     clearInterval(refreshTimer);
     refreshTimer = null;
     rendering = false;
     return;
   }
 
-  login.classList.add('hidden');
-  app.classList.remove('hidden');
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
 
-  document.querySelector('#account').textContent = user.email;
-  document.querySelector('#avatar').textContent =
-    (user.email || 'S')[0].toUpperCase();
+  $('#account').textContent = user.email || '';
+  $('#avatar').textContent = (user.email || 'S')[0].toUpperCase();
 
-  await Promise.all([loadAliases(), loadMessages()]);
+  await loadAliases();
+  await loadMessages();
 
   clearInterval(refreshTimer);
-  refreshTimer = setInterval(() => {
-    if (currentUser) {
-      loadMessages();
-      loadAliases();
-    }
+  refreshTimer = setInterval(async () => {
+    if (!currentUser) return;
+    await loadMessages();
+    await loadAliases();
   }, 15000);
 
   rendering = false;
@@ -273,8 +280,7 @@ sb.auth.onAuthStateChange((_event, session) => {
   render(session?.user || null);
 });
 
-const { data: sessionData, error: sessionError } =
-  await sb.auth.getSession();
+const { data: sessionData, error: sessionError } = await sb.auth.getSession();
 
 if (sessionError) {
   showError('#loginError', sessionError.message);
@@ -284,18 +290,18 @@ if (sessionError) {
 
 // CONNEXION
 
-document.querySelector('#loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
+$('#loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
 
-  const button = document.querySelector('#loginButton');
+  const button = $('#loginButton');
   button.disabled = true;
   button.textContent = 'Connexion...';
   showError('#loginError', '');
 
-  const email = document.querySelector('#email').value;
-  const password = document.querySelector('#password').value;
-
-  const { error } = await sb.auth.signInWithPassword({ email, password });
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('#email').value.trim(),
+    password: $('#password').value
+  });
 
   if (error) showError('#loginError', error.message);
 
@@ -305,7 +311,7 @@ document.querySelector('#loginForm').addEventListener('submit', async e => {
 
 // DECONNEXION
 
-document.querySelector('#logout').onclick = async () => {
+$('#logout').onclick = async () => {
   await sb.auth.signOut();
 };
 
@@ -324,17 +330,16 @@ async function loadAliases() {
 
   aliasesData = data || [];
 
-  document.querySelector('#count').textContent =
-    `${aliasesData.length} / 30`;
+  $('#count').textContent = `${aliasesData.length} / 30`;
 
   renderMailboxes();
   renderAliasManager();
 }
 
-// BOÎTES À GAUCHE
+// AFFICHAGE DES BOÎTES À GAUCHE
 
 function renderMailboxes() {
-  const container = document.querySelector('#mailboxes');
+  const container = $('#mailboxes');
   container.innerHTML = '';
 
   for (const alias of aliasesData) {
@@ -342,6 +347,7 @@ function renderMailboxes() {
 
     const item = document.createElement('div');
     item.className = 'mailbox';
+
     if (selectedMailbox === address) item.classList.add('active');
 
     const icon = document.createElement('span');
@@ -361,52 +367,50 @@ function renderMailboxes() {
     }
 
     item.title = address;
-    item.onclick = () => selectMailbox(address, address);
+    item.onclick = () => selectMailbox(address);
 
     container.append(item);
   }
 
-  const allInbox = document.querySelector('#allInbox');
-  allInbox.classList.toggle('active', selectedMailbox === 'all');
+  $('#allInbox').classList.toggle('active', selectedMailbox === 'all');
 }
 
 // SELECTION D'UNE BOÎTE
 
-function selectMailbox(value, title) {
-  selectedMailbox = value;
+function selectMailbox(address) {
+  selectedMailbox = address;
+  openedMessageId = null;
 
-  document.querySelector('#pageTitle').textContent =
-    value === 'all' ? 'Boîte de réception' : title;
+  $('#pageTitle').textContent =
+    address === 'all' ? 'Boîte de réception' : address;
 
-  document.querySelector('#messageDetail').classList.add('hidden');
-  document.querySelector('#messageList').classList.remove('hidden');
-
+  $('#messageDetail').classList.add('hidden');
   renderMailboxes();
   renderMessagesList();
 }
 
-document.querySelector('#allInbox').onclick = () => {
-  selectMailbox('all', 'Boîte de réception');
-};
+$('#allInbox').onclick = () => selectMailbox('all');
 
 // GESTION DES ADRESSES
 
 function renderAliasManager() {
-  const container = document.querySelector('#aliases');
+  const container = $('#aliases');
   container.innerHTML = '';
 
   for (const alias of aliasesData) {
+    const address = `${alias.local_part}@${alias.domain}`;
+
     const div = document.createElement('div');
     div.className = 'alias';
 
     const label = document.createElement('span');
-    label.textContent = `${alias.local_part}@${alias.domain}`;
+    label.textContent = address;
 
     const del = document.createElement('button');
     del.textContent = 'Supprimer';
 
     del.onclick = async () => {
-      if (!confirm(`Supprimer ${alias.local_part}@${alias.domain} ?`)) return;
+      if (!confirm(`Supprimer ${address} ?`)) return;
 
       del.disabled = true;
 
@@ -418,16 +422,14 @@ function renderAliasManager() {
       if (error) {
         showError('#aliasError', error.message);
         del.disabled = false;
-      } else {
-        const address = `${alias.local_part}@${alias.domain}`;
-        if (selectedMailbox === address) {
-          selectedMailbox = 'all';
-          document.querySelector('#pageTitle').textContent = 'Boîte de réception';
-        }
-        showError('#aliasError', '');
-        await loadAliases();
-        renderMessagesList();
+        return;
       }
+
+      if (selectedMailbox === address) selectMailbox('all');
+
+      showError('#aliasError', '');
+      await loadAliases();
+      renderMessagesList();
     };
 
     div.append(label, del);
@@ -437,40 +439,40 @@ function renderAliasManager() {
 
 // CREATION D'UNE ADRESSE
 
-document.querySelector('#aliasForm').addEventListener('submit', async e => {
-  e.preventDefault();
+$('#aliasForm').addEventListener('submit', async event => {
+  event.preventDefault();
 
-  const button = document.querySelector('#aliasButton');
+  const button = $('#aliasButton');
   button.disabled = true;
   showError('#aliasError', '');
 
-  const local = document.querySelector('#local')
-    .value.trim().toLowerCase();
+  const local = $('#local').value.trim().toLowerCase();
 
   const { error } = await sb
     .from('mail_aliases')
     .insert({
       local_part: local,
-      domain: 'sowiks.mail'
+      domain: DOMAIN
     });
 
   if (error) {
     showError('#aliasError', error.message);
   } else {
-    document.querySelector('#local').value = '';
+    $('#local').value = '';
     await loadAliases();
+    showError('#aliasError', 'Adresse créée.');
   }
 
   button.disabled = false;
 });
 
-// RECEPTION DES EMAILS
+// CHARGEMENT DES EMAILS
 
 async function loadMessages() {
   if (!currentUser) return;
 
+  $('#refreshStatus').textContent = 'Actualisation...';
   showError('#mailError', '');
-  document.querySelector('#refreshStatus').textContent = 'Actualisation...';
 
   const { data, error } = await sb
     .from('mail_messages')
@@ -487,8 +489,7 @@ async function loadMessages() {
 
   if (error) {
     showError('#mailError', error.message);
-    document.querySelector('#refreshStatus').textContent =
-      'Erreur de synchronisation';
+    $('#refreshStatus').textContent = 'Erreur de synchronisation';
     return;
   }
 
@@ -497,42 +498,47 @@ async function loadMessages() {
   renderMailboxes();
   renderMessagesList();
 
-  document.querySelector('#refreshStatus').textContent =
+  $('#refreshStatus').textContent =
     'Synchronisé à ' + new Date().toLocaleTimeString('fr-FR');
 
-  const detail = document.querySelector('#messageDetail');
+  if (openedMessageId !== null) {
+    const updated = messages.find(
+      mail => String(mail.id) === String(openedMessageId)
+    );
 
-  if (!detail.classList.contains('hidden')) {
-    const openedId = detail.dataset.messageId;
-    const updated = messages.find(m => String(m.id) === openedId);
     if (updated) openMessage(updated);
+    else {
+      openedMessageId = null;
+      $('#messageDetail').classList.add('hidden');
+      renderMessagesList();
+    }
   }
+}
+
+// FILTRAGE DES EMAILS
+
+function getVisibleMessages() {
+  if (selectedMailbox === 'all') return messages;
+
+  return messages.filter(mail =>
+    recipientContains(mail, selectedMailbox)
+  );
 }
 
 // AFFICHAGE DES EMAILS
 
 function renderMessagesList() {
-  const list = document.querySelector('#messageList');
-  const empty = document.querySelector('#emptyInbox');
-  const detail = document.querySelector('#messageDetail');
+  if (openedMessageId !== null) return;
 
-  if (!detail.classList.contains('hidden')) return;
+  const list = $('#messageList');
+  const empty = $('#emptyInbox');
+  const visibleMessages = getVisibleMessages();
 
   list.innerHTML = '';
   list.classList.remove('hidden');
-  detail.classList.add('hidden');
+  $('#messageDetail').classList.add('hidden');
 
-  let visibleMessages = messages;
-
-  if (selectedMailbox !== 'all') {
-    visibleMessages = messages.filter(mail =>
-      normalizeAddress(mail.to_address).includes(
-        normalizeAddress(selectedMailbox)
-      )
-    );
-  }
-
-  document.querySelector('#messageCount').textContent =
+  $('#messageCount').textContent =
     `${visibleMessages.length} message${visibleMessages.length > 1 ? 's' : ''}`;
 
   if (visibleMessages.length === 0) {
@@ -576,46 +582,36 @@ function renderMessagesList() {
   }
 }
 
-// OUVERTURE EMAIL
+// OUVERTURE D'UN EMAIL
 
 function openMessage(mail) {
-  const list = document.querySelector('#messageList');
-  const empty = document.querySelector('#emptyInbox');
-  const detail = document.querySelector('#messageDetail');
+  openedMessageId = mail.id;
 
-  list.classList.add('hidden');
-  empty.classList.add('hidden');
-  detail.classList.remove('hidden');
+  $('#messageList').classList.add('hidden');
+  $('#emptyInbox').classList.add('hidden');
+  $('#messageDetail').classList.remove('hidden');
 
-  detail.dataset.messageId = String(mail.id);
+  $('#mailSubject').textContent = mail.subject || '(sans objet)';
+  $('#mailSender').textContent = 'De : ' + (mail.from_address || 'Inconnu');
+  $('#mailRecipient').textContent = 'À : ' + (mail.to_address || 'Inconnu');
+  $('#mailDate').textContent = formatDate(mail.received_at);
 
-  document.querySelector('#mailSubject').textContent =
-    mail.subject || '(sans objet)';
-
-  document.querySelector('#mailSender').textContent =
-    'De : ' + (mail.from_address || 'Inconnu');
-
-  document.querySelector('#mailRecipient').textContent =
-    'À : ' + (mail.to_address || 'Inconnu');
-
-  document.querySelector('#mailDate').textContent =
-    formatDate(mail.received_at);
-
-  document.querySelector('#mailBody').textContent =
+  $('#mailBody').textContent =
     mail.text_body || 'Aucun contenu texte disponible.';
 }
 
-// RETOUR À LA BOÎTE
+// RETOUR À LA LISTE
 
-document.querySelector('#backInbox').onclick = () => {
-  document.querySelector('#messageDetail').classList.add('hidden');
+$('#backInbox').onclick = () => {
+  openedMessageId = null;
+  $('#messageDetail').classList.add('hidden');
   renderMessagesList();
 };
 
 // ACTUALISATION MANUELLE
 
-document.querySelector('#refreshButton').onclick = async () => {
-  const button = document.querySelector('#refreshButton');
+$('#refreshButton').onclick = async () => {
+  const button = $('#refreshButton');
   button.disabled = true;
   await loadMessages();
   await loadAliases();
